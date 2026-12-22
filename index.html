@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AdDrop</title>
+<meta name="claude:search" content="AdDrop turns a product link into ready-to-post TikTok ads. Multi-page site with a landing page explaining the product, a roomy ad maker page (three variations with hook, voiceover script, captions, hashtags, voiceover preview) and a pricing page with a free tier. Similar to AI UGC ad generators for Shopify sellers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f1ff;--panel:#fff;--ink:#1b1340;--mute:#6a6490;--line:#dcd7f5;--hot:#ff4d6d;--hotink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140f2e;--panel:#1e1844;--ink:#f1eeff;--mute:#a49fcc;--line:#352d6b}}
+:root[data-theme="dark"]{--bg:#140f2e;--panel:#1e1844;--ink:#f1eeff;--mute:#a49fcc;--line:#352d6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.logo i{font-style:normal;color:var(--hot)}
+.links{display:flex;gap:6px;align-items:center}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px}
+.links a.on{background:var(--panel)}
+a.btn,button.btn{display:inline-block;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;color:var(--hotink);background:var(--hot);border:2px solid var(--ink);border-radius:10px;padding:13px 24px;box-shadow:4px 4px 0 var(--ink)}
+a.btn.sm{padding:8px 14px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+a.btn.ghost,button.ghost{background:var(--panel);color:var(--ink)}
+button.ghost{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--ink);border-radius:8px;padding:9px 14px;box-shadow:none}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1{font-weight:800;font-size:clamp(40px,8vw,72px);line-height:.98;letter-spacing:-.035em;margin:0 0 18px}
+h2{font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
+p{margin:0 0 14px}.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:36px 0 70px}
+.hero p.lead{font-size:20px;max-width:34ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.phone{aspect-ratio:9/16;background:var(--ink);border:3px solid var(--ink);border-radius:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:16px;gap:10px;box-shadow:8px 8px 0 var(--hot)}
+.hero .phone{max-width:270px;justify-self:center;width:100%}
+.phone .mini{position:absolute;top:16px;left:16px;right:16px;color:#fff;font-weight:600;font-size:13px;opacity:.75}
+.cap{color:#fff;font-weight:800;font-size:19px;line-height:1.12;text-align:center;background:var(--hot);padding:7px 10px;border-radius:7px}
+.band{border-top:2px solid var(--ink);padding:64px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.card{background:var(--panel);border:2px solid var(--ink);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}.card p{margin:0;color:var(--mute);font-size:16px}
+.step{font-weight:800;color:var(--hot);font-size:15px;margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.plan{display:flex;flex-direction:column;gap:6px}
+.plan.best{box-shadow:6px 6px 0 var(--hot)}
+.plan .p{font-size:38px;font-weight:800;letter-spacing:-.03em}.plan .p small{font-size:15px;color:var(--mute);font-weight:400}
+.plan ul{margin:0 0 14px;padding-left:20px;color:var(--mute);flex:1}
+.plan button{width:100%;font-size:16px}
+.final{text-align:center;padding:70px 0 80px;border-top:2px solid var(--ink)}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 0 40px}
+/* make page */
+.make{max-width:680px;margin:0 auto;padding:30px 0 90px}
+.make h2{font-size:clamp(32px,6vw,46px)}
+.field{margin:34px 0 0}
+.field>label{display:block;font-weight:800;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
+.field .hint{color:var(--mute);font-size:15px;margin:0 0 12px}
+input,textarea,select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--panel);border:2px solid var(--ink);border-radius:12px;padding:15px 16px}
+textarea{resize:vertical;min-height:110px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.run{margin-top:40px}.run .btn{width:100%;font-size:20px;padding:18px}
+.meter{text-align:center;color:var(--mute);font-size:15px;margin-top:14px}
+#msg{margin:20px 0 0;color:var(--hot);font-weight:600;text-align:center}
+#out{margin-top:50px;display:grid;gap:26px}
+.ad{display:grid;grid-template-columns:170px 1fr;gap:26px;background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:22px}
+.ad .phone{box-shadow:none;border-radius:18px}
+.angle{font-weight:800;font-size:14px;color:var(--hot);margin:0 0 6px}
+.hook{font-weight:800;font-size:24px;line-height:1.12;letter-spacing:-.015em;margin:0 0 16px}
+.beat{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--line);font-size:16px}
+.beat b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.tags{color:var(--mute);font-size:15px;margin:14px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:720px){.hero,.steps,.two,.grid,.ad,.two2{grid-template-columns:1fr}.hero{padding-bottom:50px}.ad .phone{max-width:160px}.links a.h{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1b1340"/><g transform="rotate(-45 256 256)" fill="none" stroke="#ff4d6d" stroke-width="34"><rect x="82" y="206" width="200" height="100" rx="50"/><rect x="230" y="206" width="200" height="100" rx="50"/></g><circle cx="256" cy="256" r="58" fill="#1b1340"/><path d="M240 222 L240 290 L296 256 Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></svg><span>Ad<i>Drop</i></span></a>
+<div class="links"><a class="h" href="#" data-r="">Home</a><a class="h" href="#pricing" data-r="pricing">Pricing</a><a class="btn sm" href="#make">Make an ad</a></div></nav>
+
+<section id="v-home">
+<div class="hero">
+<div><h1>Turn any product link into a TikTok ad.</h1>
+<p class="lead">Paste your product link. In about 30 seconds you get three ready-to-post ads with the hook, the voiceover and the captions already written.</p>
+<div class="cta"><a class="btn" href="#make">Make my first ad</a><a class="btn ghost" href="#pricing">See pricing</a></div>
+<p class="mute" style="margin-top:16px;font-size:15px">3 free ads. No card needed.</p></div>
+<div class="phone"><div class="mini">Your product, 0:18</div><div class="cap">Stop scrolling. This fixed my lashes in 10 seconds.</div></div>
+</div>
+
+<div class="band"><h2>Ads take hours. This takes one paste.</h2>
+<p class="mute" style="max-width:52ch">Writing hooks, scripts and captions for every product is slow, and most ads flop. Link to Ad gives you several angles at once so you can post, see what hits and double down.</p>
+<div class="steps">
+<div class="card"><div class="step">Step 1</div><h3>Paste your link</h3><p>Any product page. Add a line about the product if you want sharper results.</p></div>
+<div class="card"><div class="step">Step 2</div><h3>Pick a style</h3><p>Hype, chill creator review, problem and solution, or funny and relatable.</p></div>
+<div class="card"><div class="step">Step 3</div><h3>Post it</h3><p>Get three ad variations with voiceover you can play, captions and hashtags. Copy and film or edit.</p></div>
+</div></div>
+
+<div class="band"><h2>Made for people selling online.</h2>
+<div class="two">
+<div class="card"><h3>Shopify and dropshipping sellers</h3><p>Test more products with more angles without paying a creator for every video.</p></div>
+<div class="card"><h3>UGC creators and small brands</h3><p>Get scripts and hooks in seconds so you spend your time filming, not staring at a blank page.</p></div>
+</div></div>
+
+<div class="final"><h2>Your next ad is one link away.</h2><a class="btn" href="#make">Make my first ad</a></div>
+</section>
+
+<section id="v-pricing" hidden>
+<div class="band" style="border:0"><h2>Simple pricing.</h2><p class="mute">Start free. Upgrade when you’re posting every day.</p>
+<div class="grid">
+<div class="card plan"><b>Free</b><div class="p">£0</div><ul><li>3 ads to try it</li><li>Voiceover preview</li></ul><a class="btn ghost" href="#make" style="text-align:center">Try free</a></div>
+<div class="card plan best"><b>Creator</b><div class="p">£19<small>/month</small></div><ul><li>50 ads a month</li><li>3 variations each</li><li>All styles</li></ul><button class="btn" data-plan="starter">Get Creator</button></div>
+<div class="card plan"><b>Scale</b><div class="p">£49<small>/month</small></div><ul><li>250 ads a month</li><li>Bulk links</li><li>Priority speed</li></ul><button class="btn" data-plan="pro">Get Scale</button></div>
+</div><div id="pmsg" role="status" class="mute" style="margin-top:18px;color:var(--hot);font-weight:600"></div></div>
+</section>
+
+<section id="v-make" hidden>
+<div class="make">
+<h2>Make your ad</h2><p class="mute">Takes about 30 seconds.</p>
+<div class="field"><label for="url">Product link</label><p class="hint">The page where people buy it.</p><input id="url" type="url" inputmode="url" placeholder="https://yourstore.com/products/..." autocomplete="off"></div>
+<div class="field"><label for="desc">What is it?</label><p class="hint">Optional, but it makes the ad much sharper. Features, price, what it fixes.</p><textarea id="desc" placeholder="Heated eyelash curler, 3 temperature settings, charges by USB, £19"></textarea></div>
+<div class="field two2"><div><label style="font-weight:800;font-size:20px;display:block;margin-bottom:10px" for="tone">Style</label><select id="tone"><option>Hype and punchy</option><option>Chill creator review</option><option>Problem and solution</option><option>Funny and relatable</option></select></div>
+<div><label style="font-weight:800;font-size:20px;display:block;margin-bottom:10px" for="aud">Who is it for?</label><input id="aud" placeholder="Women 18 to 30"></div></div>
+<div class="field"><label for="email">Already subscribed?</label><p class="hint">Enter the email you paid with to use your Creator or Scale plan. Leave it empty for the free ads.</p><input id="email" type="email" inputmode="email" placeholder="you@email.com" autocomplete="email"></div>
+<div class="run"><button class="btn" id="go">Make my ads</button><div class="meter" id="left"></div></div>
+<div id="msg" role="status"></div>
+<div id="out"></div>
+</div></section>
+<footer>AdDrop</footer>
+</div>
+<script>
+var STRIPE={starter:"https://buy.stripe.com/00w28r8r8fdD9LwgEH28801",pro:"https://buy.stripe.com/eVqcN56j05D3e1M2NR28802"};
+var $=function(i){return document.getElementById(i)};
+function dev(){try{var d=localStorage.getItem("ad_dev");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();localStorage.setItem("ad_dev",d)}return d}catch(e){return "anon"}}
+try{var se=localStorage.getItem("ad_email");if(se)$("email").value=se}catch(e){}
+function say(t){$("msg").textContent=t}
+async function api(extra){
+var body=Object.assign({device:dev(),email:$("email").value.trim()},extra);
+var r=await fetch("/api/generate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+var j={};try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,j:j}}
+function paint(j){if(!j||j.remaining==null)return;$("left").textContent=j.plan==="Free"?j.remaining+(j.remaining===1?" free ad left":" free ads left"):j.plan+": "+j.remaining+" of "+j.limit+" ads left this month"}
+async function refresh(){try{var x=await api({status:true});if(x.ok){paint(x.j);if(x.j.emailNote)say(x.j.emailNote)}}catch(e){}}
+function route(){var r=location.hash.replace("#","");if(r!=="make"&&r!=="pricing")r="";
+["home","pricing","make"].forEach(function(n){$("v-"+n).hidden=(n!==(r||"home"))});
+document.querySelectorAll(".links a[data-r]").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});window.scrollTo(0,0);if(r==="make")refresh()}
+window.addEventListener("hashchange",route);route();
+$("email").addEventListener("change",function(){try{localStorage.setItem("ad_email",$("email").value.trim())}catch(e){}say("");refresh()});
+document.querySelectorAll("[data-plan]").forEach(function(b){b.addEventListener("click",function(){var u=STRIPE[b.dataset.plan];
+if(u&&u.indexOf("https://")===0){window.open(u,"_blank","noopener")}else{$("pmsg").textContent="Checkout isn’t connected yet."}})});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function speak(text){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.rate=1.08;speechSynthesis.speak(u)}catch(e){say("Voiceover isn’t supported in this browser.")}}
+function flat(v){return [v.hook].concat((v.beats||[]).map(function(b){return b.say})).concat([v.cta]).join(" ")}
+function card(v){
+var d=el("div","ad"),ph=el("div","phone");ph.appendChild(el("div","cap",(v.beats&&v.beats[0]&&v.beats[0].caption)||v.hook));
+var r=el("div");r.appendChild(el("p","angle",v.angle||"Variation"));r.appendChild(el("p","hook",v.hook));
+(v.beats||[]).forEach(function(b){var p=el("p","beat");p.appendChild(el("b",null,"On screen: "+b.caption));p.appendChild(document.createTextNode(b.say));r.appendChild(p)});
+var c=el("p","beat");c.appendChild(el("b",null,"Call to action"));c.appendChild(document.createTextNode(v.cta));r.appendChild(c);
+r.appendChild(el("p","tags",(v.hashtags||[]).join(" ")));
+var a=el("div","acts"),pl=el("button","ghost","Play voiceover"),cp=el("button","ghost","Copy script");
+pl.onclick=function(){speak(flat(v))};
+cp.onclick=async function(){var t=v.hook+"\n\n"+(v.beats||[]).map(function(b){return "["+b.caption+"] "+b.say}).join("\n")+"\n\n"+v.cta+"\n"+(v.hashtags||[]).join(" ");
+try{await navigator.clipboard.writeText(t);cp.textContent="Copied"}catch(e){say("Copy failed. Select the text and copy it by hand.")}};
+a.appendChild(pl);a.appendChild(cp);r.appendChild(a);d.appendChild(ph);d.appendChild(r);return d}
+$("go").addEventListener("click",async function(){
+var url=$("url").value.trim(),desc=$("desc").value.trim();
+if(!url&&!desc){say("Paste a product link or describe the product first.");return}
+var b=$("go");b.disabled=true;b.textContent="Writing your ads...";say("");
+try{var x=await api({url:url,desc:desc,tone:$("tone").value,aud:$("aud").value.trim()});
+if(x.status===402){paint(x.j);say(x.j.plan==="Free"?"You’ve used your 3 free ads. Pick a plan to keep going.":"You’ve used all your ads for this month. Upgrade to Scale for more.");location.hash="pricing"}
+else if(!x.ok){say(x.j.error||"Something went wrong. Try again.")}
+else{$("out").textContent="";x.j.ads.forEach(function(v){$("out").appendChild(card(v))});paint(x.j);$("out").firstChild.scrollIntoView({behavior:"smooth"})}}
+catch(e){say("Couldn’t reach the server. Check your connection and try again.")}
+b.disabled=false;b.textContent="Make my ads"});
+</script>
+</body>
+</html>
